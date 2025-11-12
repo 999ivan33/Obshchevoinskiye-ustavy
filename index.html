@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Общевоинские уставы и патриотизм | СКОШИ №30</title>
+    <style>
+        :root {
+            --primary: #005bbb;
+            --accent: #ffb703;
+            --success: #06d6a0;
+            --danger: #e63946;
+            --background: #f8f9fa;
+            --text: #333333;
+            --secondary: #6c757d;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            margin: 0 auto;
+        }
+
+        /* Шапка урока */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #004a9b 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .logo-img {
+            background-color: white;
+            color: var(--primary);
+            padding: 10px;
+            border-radius: var(--radius);
+            font-weight: bold;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.3;
+            width: 100%;
+        }
+
+        .school-info h1 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .school-info p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Прогресс-бар */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 20%;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            transition: var(--transition);
+        }
+
+        .step-label {
+            font-size: 12px;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        .step-active .step-circle {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .step-completed .step-circle {
+            background-color: var(--success);
+            color: white;
+        }
+
+        /* Карточки контента */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .fact-card {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .fact-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .fact-content h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .fact-content p {
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #004a9b;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-accent:hover {
+            background-color: #e6a500;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #05c18e;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        /* Задания */
+        .task {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .task-title {
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .task-title i {
+            margin-right: 10px;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .option {
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--radius);
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary);
+        }
+
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background-color: #e8f5e9;
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background-color: #ffebee;
+            border-color: var(--danger);
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .matching-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: var(--radius);
+        }
+
+        .matching-term {
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .matching-select {
+            flex: 2;
+            padding: 8px;
+            border-radius: var(--radius);
+            border: 1px solid #e0e0e0;
+        }
+
+        .sortable-list {
+            list-style-type: none;
+            margin-bottom: 15px;
+        }
+
+        .sortable-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            border: 1px solid #e0e0e0;
+            cursor: move;
+            user-select: none;
+        }
+
+        .sortable-item:active {
+            background-color: #e9ecef;
+        }
+
+        .sortable-handle {
+            margin-right: 10px;
+            color: var(--secondary);
+            font-size: 18px;
+        }
+
+        .sortable-buttons {
+            display: flex;
+            gap: 5px;
+            margin-left: auto;
+        }
+
+        .sortable-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: var(--secondary);
+            padding: 5px;
+        }
+
+        .sortable-btn:hover {
+            color: var(--primary);
+        }
+
+        .fill-blanks {
+            margin-bottom: 15px;
+        }
+
+        .blank-text {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .blank-input {
+            display: inline-block;
+            width: 120px;
+            padding: 5px 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+
+        .true-false-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--radius);
+        }
+
+        .true-false-text {
+            flex: 1;
+        }
+
+        .true-false-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tf-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .tf-btn.true {
+            background-color: #e8f5e9;
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .tf-btn.false {
+            background-color: #ffebee;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .tf-btn.selected.true {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .tf-btn.selected.false {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* Таймер */
+        .timer-container {
+            position: sticky;
+            top: 0;
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 100;
+            margin-bottom: 20px;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .timer-normal {
+            background-color: #e3f2fd;
+            color: var(--primary);
+        }
+
+        .timer-warning {
+            background-color: #fff3e0;
+            color: #ff9800;
+        }
+
+        .timer-danger {
+            background-color: #ffebee;
+            color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Результаты */
+        .results-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            font-weight: bold;
+            background: conic-gradient(var(--success) 0% var(--p, 0%), #f0f0f0 var(--p, 0%) 100%);
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: white;
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 1;
+        }
+
+        .rating-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .rating-table th, .rating-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .rating-table th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .rating-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        /* Адаптивность */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+                padding: 20px;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+                width: 30%;
+            }
+            
+            .school-info {
+                width: 70%;
+                padding-left: 20px;
+            }
+            
+            .header {
+                display: flex;
+                align-items: center;
+            }
+            
+            .btn {
+                width: auto;
+            }
+            
+            .btn-group .btn {
+                flex: none;
+            }
+        }
+
+        /* Скрытие этапов */
+        .step-content {
+            display: none;
+        }
+
+        .step-active {
+            display: block;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-img">
+                ГКОУ СКОШИ №30<br>
+                ИМЕНИ<br>
+                К.А.МИКАЭЛЬЯНА
+            </div>
+        </div>
+        <div class="school-info">
+            <h1>Государственное казённое общеобразовательное учреждение города Москвы</h1>
+            <p>"Специальная (коррекционная) общеобразовательная школа-интернат №30 имени К.А. Микаэльяна"</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Прогресс-бар -->
+        <div class="progress-bar">
+            <div class="progress-step step-active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Введение</div>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Теория</div>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Задания</div>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Результаты</div>
+            </div>
+            <div class="progress-step" data-step="5">
+                <div class="step-circle">5</div>
+                <div class="step-label">Рейтинг</div>
+            </div>
+        </div>
+
+        <!-- Таймер (только для этапа заданий) -->
+        <div class="timer-container" id="timerContainer" style="display: none;">
+            <div class="timer timer-normal" id="timer">
+                <span id="timerMinutes">08</span>:<span id="timerSeconds">00</span>
+            </div>
+        </div>
+
+        <!-- Этап 1: Введение -->
+        <div class="step-content step-active" id="step1">
+            <div class="card">
+                <h2 class="card-title">💬 Общевоинские уставы и патриотизм</h2>
+                <p>Уставы Вооруженных Сил Российской Федерации - это свод правил, определяющих порядок жизни, быта и деятельности военнослужащих. Они являются основой воинской дисциплины и патриотического воспитания.</p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">🎯 Цель урока</h2>
+                <p>Познакомиться с основными положениями общевоинских уставов, понять их значение для формирования патриотизма и воинской дисциплины, изучить основы воинского долга и обязанностей военнослужащих.</p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">⭐ Ключевые факты</h2>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">⚔️</div>
+                    <div class="fact-content">
+                        <h3>Воинский долг</h3>
+                        <p>Нравственно-правовая норма поведения военнослужащего, требующая от него готовности к защите Отечества.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">❤️</div>
+                    <div class="fact-content">
+                        <h3>Патриотизм</h3>
+                        <p>Чувство любви к своему народу, гордость за его успехи и горечь за неудачи.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🤝</div>
+                    <div class="fact-content">
+                        <h3>Товарищество</h3>
+                        <p>Древний вид отношений между людьми, особо значимый в армейских условиях.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🛏️</div>
+                    <div class="fact-content">
+                        <h3>Быт военнослужащих</h3>
+                        <p>Строгий распорядок дня, размещение по подразделениям, единые требования к содержанию помещений.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-accent" onclick="navigateToStep(2)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Этап 2: Теоретическая часть -->
+        <div class="step-content" id="step2">
+            <div class="card">
+                <h2 class="card-title">📘 Основные понятия</h2>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🎖️</div>
+                    <div class="fact-content">
+                        <h3>Воинский долг</h3>
+                        <p>Нравственные обязанности военнослужащего, выполняемые из побуждений совести. Включает в себя обязанности по подготовке к вооружённой защите России.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🧭</div>
+                    <div class="fact-content">
+                        <h3>Совесть</h3>
+                        <p>Способность личности осуществлять нравственный самоконтроль и самооценку своих поступков.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🤝</div>
+                    <div class="fact-content">
+                        <h3>Товарищество</h3>
+                        <p>Взаимная поддержка и помощь между военнослужащими, основанные на взаимном уважении и доверии.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">❤️</div>
+                    <div class="fact-content">
+                        <h3>Патриотизм</h3>
+                        <p>Чувство любви к своему народу, гордость за его успехи и горечь за неудачи. Проявляется в готовности защищать Отечество.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">📋 Правила и обязанности</h2>
+                <ol style="padding-left: 20px; margin-bottom: 15px;">
+                    <li>Военнослужащий обязан быть верным Военной присяге, беззаветно служить своему народу.</li>
+                    <li>Строго соблюдать Конституцию и законы Российской Федерации.</li>
+                    <li>Постоянно овладевать военными профессиональными знаниями, совершенствовать свою выучку и воинское мастерство.</li>
+                    <li>Быть дисциплинированным, бдительным, хранить государственную и военную тайну.</li>
+                    <li>Дорожить войсковым товариществом, удерживать товарищей от недостойных поступков.</li>
+                    <li>Соблюдать правила воинской вежливости, поведения и выполнения воинского приветствия.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">🏢 Размещение и быт военнослужащих</h2>
+                <ul style="padding-left: 20px; margin-bottom: 15px;">
+                    <li>Каждый батальон располагается на отдельном этаже или в отдельном помещении</li>
+                    <li>Для роты предусмотрены спальные помещения, комната информирования и досуга, канцелярия</li>
+                    <li>Комнаты для хранения и чистки оружия, спортивные залы, бытовые помещения</li>
+                    <li>Кровати в спальных помещениях располагаются последовательно, согласно штатно-должностному списку</li>
+                    <li>В прикроватной тумбочке хранятся личные вещи, туалетные принадлежности, книги, уставы</li>
+                </ul>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="navigateToStep(1)">← Назад</button>
+                <button class="btn btn-accent" onclick="navigateToStep(3)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Этап 3: Интерактивные задания -->
+        <div class="step-content" id="step3">
+            <div class="card">
+                <h2 class="card-title">🧩 Проверка знаний</h2>
+                <p>Ответьте на вопросы, чтобы проверить свои знания. На выполнение заданий отводится 8 минут. За скорость начисляются бонусные баллы!</p>
+            </div>
+
+            <!-- Задание 1: Одиночный выбор -->
+            <div class="card task" id="task1">
+                <h3 class="task-title"><i>1.</i> Что такое воинский долг?</h3>
+                <div class="option" data-correct="false">
+                    <input type="radio" name="task1" value="A"> A) Обязанность служить в армии по контракту
+                </div>
+                <div class="option" data-correct="true">
+                    <input type="radio" name="task1" value="B"> B) Нравственно-правовая норма поведения военнослужащего
+                </div>
+                <div class="option" data-correct="false">
+                    <input type="radio" name="task1" value="C"> C) Срок службы в Вооруженных Силах
+                </div>
+            </div>
+
+            <!-- Задание 2: Множественный выбор -->
+            <div class="card task" id="task2">
+                <h3 class="task-title"><i>2.</i> Какие из перечисленных качеств характеризуют патриотизм? (Выберите два варианта)</h3>
+                <div class="option" data-correct="true">
+                    <input type="checkbox" name="task2" value="A"> A) Любовь к своему народу
+                </div>
+                <div class="option" data-correct="false">
+                    <input type="checkbox" name="task2" value="B"> B) Стремление к личному обогащению
+                </div>
+                <div class="option" data-correct="true">
+                    <input type="checkbox" name="task2" value="C"> C) Готовность защищать Отечество
+                </div>
+                <div class="option" data-correct="false">
+                    <input type="checkbox" name="task2" value="D"> D) Безразличие к истории своей страны
+                </div>
+            </div>
+
+            <!-- Задание 3: Сопоставление -->
+            <div class="card task" id="task3">
+                <h3 class="task-title"><i>3.</i> Установите соответствие между понятиями и их определениями:</h3>
+                
+                <div class="matching-item">
+                    <div class="matching-term">Совесть</div>
+                    <select class="matching-select" name="task3A">
+                        <option value="">Выберите определение</option>
+                        <option value="1">Нравственные обязанности человека</option>
+                        <option value="2">Способность к нравственному самоконтролю</option>
+                        <option value="3">Взаимная поддержка между людьми</option>
+                    </select>
+                </div>
+                
+                <div class="matching-item">
+                    <div class="matching-term">Товарищество</div>
+                    <select class="matching-select" name="task3B">
+                        <option value="">Выберите определение</option>
+                        <option value="1">Нравственные обязанности человека</option>
+                        <option value="2">Способность к нравственному самоконтролю</option>
+                        <option value="3">Взаимная поддержка между людьми</option>
+                    </select>
+                </div>
+                
+                <div class="matching-item">
+                    <div class="matching-term">Долг</div>
+                    <select class="matching-select" name="task3C">
+                        <option value="">Выберите определение</option>
+                        <option value="1">Нравственные обязанности человека</option>
+                        <option value="2">Способность к нравственному самоконтролю</option>
+                        <option value="3">Взаимная поддержка между людьми</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Задание 4: Упорядочивание -->
+            <div class="card task" id="task4">
+                <h3 class="task-title"><i>4.</i> Расставьте в правильном порядке элементы распорядка дня военнослужащих:</h3>
+                
+                <ul class="sortable-list" id="sortableList">
+                    <li class="sortable-item" data-value="3">
+                        <span class="sortable-handle">≡</span>
+                        Учебные занятия
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveItemUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveItemDown(this)">↓</button>
+                        </div>
+                    </li>
+                    <li class="sortable-item" data-value="1">
+                        <span class="sortable-handle">≡</span>
+                        Утренняя зарядка
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveItemUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveItemDown(this)">↓</button>
+                        </div>
+                    </li>
+                    <li class="sortable-item" data-value="4">
+                        <span class="sortable-handle">≡</span>
+                        Приём пищи
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveItemUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveItemDown(this)">↓</button>
+                        </div>
+                    </li>
+                    <li class="sortable-item" data-value="2">
+                        <span class="sortable-handle">≡</span>
+                        Утренний туалет
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveItemUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveItemDown(this)">↓</button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Задание 5: Заполнение пропусков -->
+            <div class="card task" id="task5">
+                <h3 class="task-title"><i>5.</i> Заполните пропуски в тексте:</h3>
+                
+                <div class="fill-blanks">
+                    <p class="blank-text">
+                        Военнослужащий - защитник <input type="text" class="blank-input" name="task5A" placeholder="...">, 
+                        на него возлагаются обязанности по подготовке к вооружённой защите России. 
+                        Патриотизм - это чувство <input type="text" class="blank-input" name="task5B" placeholder="..."> к своему народу.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Задание 6: Верно/Неверно -->
+            <div class="card task" id="task6">
+                <h3 class="task-title"><i>6.</i> Определите, верны ли утверждения:</h3>
+                
+                <div class="true-false-item">
+                    <div class="true-false-text">Товарищество в армии создается и крепнет в повседневной армейской жизни.</div>
+                    <div class="true-false-buttons">
+                        <button class="tf-btn true" data-value="true">✅ Верно</button>
+                        <button class="tf-btn false" data-value="false">❌ Неверно</button>
+                    </div>
+                </div>
+                
+                <div class="true-false-item">
+                    <div class="true-false-text">Промежутки между приёмами пищи у военнослужащих могут превышать 10 часов.</div>
+                    <div class="true-false-buttons">
+                        <button class="tf-btn true" data-value="true">✅ Верно</button>
+                        <button class="tf-btn false" data-value="false">❌ Неверно</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="navigateToStep(2)">← Назад</button>
+                <button class="btn btn-success" onclick="checkAnswers()">Проверить ответы</button>
+            </div>
+        </div>
+
+        <!-- Этап 4: Результаты -->
+        <div class="step-content" id="step4">
+            <div class="card results-card">
+                <h2 class="card-title">📊 Результаты выполнения заданий</h2>
+                
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-value" id="scoreValue">0%</div>
+                </div>
+                
+                <h3 id="resultTitle">Результат</h3>
+                <p id="resultDescription">Описание результата</p>
+                
+                <div id="detailedResults"></div>
+                
+                <div id="nameInputSection" style="margin-top: 20px;">
+                    <input type="text" class="name-input" id="studentName" placeholder="Введите ваше имя">
+                    <button class="btn btn-accent" onclick="saveResult()">Сохранить результат</button>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="navigateToStep(3)">← Назад</button>
+                    <button class="btn btn-accent" onclick="navigateToStep(5)">Рейтинг →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Этап 5: Рейтинг -->
+        <div class="step-content" id="step5">
+            <div class="card">
+                <h2 class="card-title">🏆 Рейтинг TOP-5</h2>
+                
+                <table class="rating-table" id="ratingTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Имя</th>
+                            <th>Баллы</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ratingBody">
+                        <!-- Рейтинг будет загружен здесь -->
+                    </tbody>
+                </table>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="navigateToStep(4)">← Назад</button>
+                    <button class="btn btn-accent" onclick="resetProgress()">🔁 Пройти снова</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // StateManager - управление состоянием урока
+        const StateManager = {
+            currentStep: 1,
+            tasksTimeLeft: 480, // 8 минут в секундах
+            taskAnswers: {},
+            scores: {
+                attempts: 0,
+                bestScore: 0
+            },
+            rating: [],
+            timerInterval: null,
+            
+            init: function() {
+                this.loadFromStorage();
+                this.updateProgressBar();
+                this.showCurrentStep();
+                
+                // Если мы на этапе заданий, запускаем таймер
+                if (this.currentStep === 3) {
+                    this.startTimer();
+                }
+                
+                // Загружаем рейтинг
+                this.loadRating();
+            },
+            
+            saveToStorage: function() {
+                const state = {
+                    currentStep: this.currentStep,
+                    tasksTimeLeft: this.tasksTimeLeft,
+                    taskAnswers: this.taskAnswers,
+                    scores: this.scores
+                };
+                localStorage.setItem('militaryStatutesLesson', JSON.stringify(state));
+            },
+            
+            loadFromStorage: function() {
+                const saved = localStorage.getItem('militaryStatutesLesson');
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    this.currentStep = state.currentStep || 1;
+                    this.tasksTimeLeft = state.tasksTimeLeft || 480;
+                    this.taskAnswers = state.taskAnswers || {};
+                    this.scores = state.scores || { attempts: 0, bestScore: 0 };
+                    
+                    // Восстанавливаем ответы в формах
+                    this.restoreAnswers();
+                }
+            },
+            
+            restoreAnswers: function() {
+                // Восстановление ответов для задания 1 (radio)
+                if (this.taskAnswers.task1) {
+                    document.querySelector(`input[name="task1"][value="${this.taskAnswers.task1}"]`).checked = true;
+                    document.querySelector(`input[name="task1"][value="${this.taskAnswers.task1}"]`).parentElement.classList.add('selected');
+                }
+                
+                // Восстановление ответов для задания 2 (checkbox)
+                if (this.taskAnswers.task2) {
+                    this.taskAnswers.task2.forEach(value => {
+                        document.querySelector(`input[name="task2"][value="${value}"]`).checked = true;
+                        document.querySelector(`input[name="task2"][value="${value}"]`).parentElement.classList.add('selected');
+                    });
+                }
+                
+                // Восстановление ответов для задания 3 (select)
+                if (this.taskAnswers.task3A) {
+                    document.querySelector('select[name="task3A"]').value = this.taskAnswers.task3A;
+                }
+                if (this.taskAnswers.task3B) {
+                    document.querySelector('select[name="task3B"]').value = this.taskAnswers.task3B;
+                }
+                if (this.taskAnswers.task3C) {
+                    document.querySelector('select[name="task3C"]').value = this.taskAnswers.task3C;
+                }
+                
+                // Восстановление ответов для задания 4 (упорядочивание)
+                if (this.taskAnswers.task4) {
+                    const sortableList = document.getElementById('sortableList');
+                    const items = Array.from(sortableList.children);
+                    
+                    // Удаляем все элементы
+                    while (sortableList.firstChild) {
+                        sortableList.removeChild(sortableList.firstChild);
+                    }
+                    
+                    // Добавляем в правильном порядке
+                    this.taskAnswers.task4.forEach(value => {
+                        const item = items.find(item => item.getAttribute('data-value') === value.toString());
+                        if (item) {
+                            sortableList.appendChild(item);
+                        }
+                    });
+                }
+                
+                // Восстановление ответов для задания 5 (input)
+                if (this.taskAnswers.task5A) {
+                    document.querySelector('input[name="task5A"]').value = this.taskAnswers.task5A;
+                }
+                if (this.taskAnswers.task5B) {
+                    document.querySelector('input[name="task5B"]').value = this.taskAnswers.task5B;
+                }
+                
+                // Восстановление ответов для задания 6 (true/false)
+                if (this.taskAnswers.task6) {
+                    this.taskAnswers.task6.forEach((value, index) => {
+                        const buttons = document.querySelectorAll('.true-false-item')[index].querySelectorAll('.tf-btn');
+                        buttons.forEach(btn => {
+                            if (btn.getAttribute('data-value') === value) {
+                                btn.classList.add('selected');
+                            } else {
+                                btn.classList.remove('selected');
+                            }
+                        });
+                    });
+                }
+            },
+            
+            saveAnswers: function() {
+                // Сохранение ответов для задания 1 (radio)
+                const task1Answer = document.querySelector('input[name="task1"]:checked');
+                this.taskAnswers.task1 = task1Answer ? task1Answer.value : null;
+                
+                // Сохранение ответов для задания 2 (checkbox)
+                const task2Answers = Array.from(document.querySelectorAll('input[name="task2"]:checked')).map(cb => cb.value);
+                this.taskAnswers.task2 = task2Answers;
+                
+                // Сохранение ответов для задания 3 (select)
+                this.taskAnswers.task3A = document.querySelector('select[name="task3A"]').value;
+                this.taskAnswers.task3B = document.querySelector('select[name="task3B"]').value;
+                this.taskAnswers.task3C = document.querySelector('select[name="task3C"]').value;
+                
+                // Сохранение ответов для задания 4 (упорядочивание)
+                const sortableItems = Array.from(document.getElementById('sortableList').children);
+                this.taskAnswers.task4 = sortableItems.map(item => item.getAttribute('data-value'));
+                
+                // Сохранение ответов для задания 5 (input)
+                this.taskAnswers.task5A = document.querySelector('input[name="task5A"]').value;
+                this.taskAnswers.task5B = document.querySelector('input[name="task5B"]').value;
+                
+                // Сохранение ответов для задания 6 (true/false)
+                const task6Answers = [];
+                document.querySelectorAll('.true-false-item').forEach(item => {
+                    const selectedBtn = item.querySelector('.tf-btn.selected');
+                    task6Answers.push(selectedBtn ? selectedBtn.getAttribute('data-value') : null);
+                });
+                this.taskAnswers.task6 = task6Answers;
+                
+                this.saveToStorage();
+            },
+            
+            updateProgressBar: function() {
+                const steps = document.querySelectorAll('.progress-step');
+                steps.forEach(step => {
+                    const stepNum = parseInt(step.getAttribute('data-step'));
+                    step.classList.remove('step-active', 'step-completed');
+                    
+                    if (stepNum === this.currentStep) {
+                        step.classList.add('step-active');
+                    } else if (stepNum < this.currentStep) {
+                        step.classList.add('step-completed');
+                    }
+                });
+            },
+            
+            showCurrentStep: function() {
+                document.querySelectorAll('.step-content').forEach(step => {
+                    step.classList.remove('step-active');
+                });
+                
+                document.getElementById(`step${this.currentStep}`).classList.add('step-active');
+                
+                // Показываем/скрываем таймер
+                const timerContainer = document.getElementById('timerContainer');
+                if (this.currentStep === 3) {
+                    timerContainer.style.display = 'block';
+                    this.updateTimerDisplay();
+                } else {
+                    timerContainer.style.display = 'none';
+                }
+            },
+            
+            startTimer: function() {
+                if (this.timerInterval) {
+                    clearInterval(this.timerInterval);
+                }
+                
+                this.timerInterval = setInterval(() => {
+                    if (this.tasksTimeLeft > 0) {
+                        this.tasksTimeLeft--;
+                        this.updateTimerDisplay();
+                        this.saveToStorage();
+                    } else {
+                        clearInterval(this.timerInterval);
+                        this.showNotification('Время вышло! Проверяем ответы...', 'warning');
+                        setTimeout(() => checkAnswers(), 2000);
+                    }
+                }, 1000);
+            },
+            
+            updateTimerDisplay: function() {
+                const minutes = Math.floor(this.tasksTimeLeft / 60);
+                const seconds = this.tasksTimeLeft % 60;
+                
+                document.getElementById('timerMinutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('timerSeconds').textContent = seconds.toString().padStart(2, '0');
+                
+                // Обновляем цвет таймера
+                const timer = document.getElementById('timer');
+                timer.classList.remove('timer-normal', 'timer-warning', 'timer-danger');
+                
+                if (this.tasksTimeLeft > 240) {
+                    timer.classList.add('timer-normal');
+                } else if (this.tasksTimeLeft > 120) {
+                    timer.classList.add('timer-warning');
+                } else {
+                    timer.classList.add('timer-danger');
+                }
+            },
+            
+            loadRating: function() {
+                const savedRating = localStorage.getItem('militaryStatutesRating');
+                if (savedRating) {
+                    this.rating = JSON.parse(savedRating);
+                    this.updateRatingTable();
+                }
+            },
+            
+            saveRating: function() {
+                localStorage.setItem('militaryStatutesRating', JSON.stringify(this.rating));
+            },
+            
+            updateRatingTable: function() {
+                const tbody = document.getElementById('ratingBody');
+                tbody.innerHTML = '';
+                
+                // Сортируем рейтинг по убыванию баллов
+                const sortedRating = [...this.rating].sort((a, b) => b.score - a.score).slice(0, 5);
+                
+                sortedRating.forEach((item, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${item.name}</td>
+                        <td>${item.score}</td>
+                        <td>${item.date}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            },
+            
+            addToRating: function(name, score) {
+                const today = new Date();
+                const dateStr = `${today.getDate().toString().padStart(2, '0')}.${(today.getMonth() + 1).toString().padStart(2, '0')}.${today.getFullYear()}`;
+                
+                this.rating.push({
+                    name: name,
+                    score: score,
+                    date: dateStr
+                });
+                
+                this.saveRating();
+                this.updateRatingTable();
+            },
+            
+            showNotification: function(message, type = 'info') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.style.display = 'block';
+                
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+        };
+
+        // NavigationManager - навигация между этапами
+        const NavigationManager = {
+            navigateToStep: function(step) {
+                // Сохраняем ответы перед переходом
+                if (StateManager.currentStep === 3) {
+                    StateManager.saveAnswers();
+                }
+                
+                StateManager.currentStep = step;
+                StateManager.updateProgressBar();
+                StateManager.showCurrentStep();
+                StateManager.saveToStorage();
+                
+                // Если переходим на этап заданий, запускаем таймер
+                if (step === 3 && !StateManager.timerInterval) {
+                    StateManager.startTimer();
+                }
+                
+                // Прокручиваем к верху страницы
+                window.scrollTo(0, 0);
+            }
+        };
+
+        // TaskManager - обработка интерактивных заданий
+        const TaskManager = {
+            init: function() {
+                this.setupEventListeners();
+            },
+            
+            setupEventListeners: function() {
+                // Обработчики для заданий с выбором
+                document.querySelectorAll('.option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const input = this.querySelector('input');
+                        if (input.type === 'radio') {
+                            // Снимаем выделение с других вариантов
+                            const groupName = input.name;
+                            document.querySelectorAll(`input[name="${groupName}"]`).forEach(radio => {
+                                radio.parentElement.classList.remove('selected');
+                            });
+                        }
+                        
+                        // Переключаем состояние выбора
+                        if (input.type === 'checkbox') {
+                            input.checked = !input.checked;
+                        } else {
+                            input.checked = true;
+                        }
+                        
+                        // Добавляем/убираем класс selected
+                        if (input.checked) {
+                            this.classList.add('selected');
+                        } else {
+                            this.classList.remove('selected');
+                        }
+                    });
+                });
+                
+                // Обработчики для true/false кнопок
+                document.querySelectorAll('.tf-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const parent = this.closest('.true-false-item');
+                        parent.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+                
+                // Обработчики для полей ввода
+                document.querySelectorAll('.blank-input').forEach(input => {
+                    input.addEventListener('input', function() {
+                        StateManager.saveAnswers();
+                    });
+                });
+                
+                // Обработчики для выпадающих списков
+                document.querySelectorAll('.matching-select').forEach(select => {
+                    select.addEventListener('change', function() {
+                        StateManager.saveAnswers();
+                    });
+                });
+            },
+            
+            checkAnswers: function() {
+                // Останавливаем таймер
+                if (StateManager.timerInterval) {
+                    clearInterval(StateManager.timerInterval);
+                    StateManager.timerInterval = null;
+                }
+                
+                let correctCount = 0;
+                const totalTasks = 6;
+                
+                // Проверка задания 1
+                const task1Correct = document.querySelector('input[name="task1"][value="B"]:checked') !== null;
+                if (task1Correct) correctCount++;
+                this.highlightTaskResult('task1', task1Correct);
+                
+                // Проверка задания 2
+                const task2CorrectAnswers = ['A', 'C'];
+                const task2Selected = Array.from(document.querySelectorAll('input[name="task2"]:checked')).map(cb => cb.value);
+                const task2Correct = task2CorrectAnswers.length === task2Selected.length && 
+                                    task2CorrectAnswers.every(val => task2Selected.includes(val));
+                if (task2Correct) correctCount++;
+                this.highlightTaskResult('task2', task2Correct);
+                
+                // Проверка задания 3
+                const task3A = document.querySelector('select[name="task3A"]').value === '2';
+                const task3B = document.querySelector('select[name="task3B"]').value === '3';
+                const task3C = document.querySelector('select[name="task3C"]').value === '1';
+                const task3Correct = task3A && task3B && task3C;
+                if (task3Correct) correctCount++;
+                this.highlightTaskResult('task3', task3Correct);
+                
+                // Проверка задания 4
+                const sortableItems = Array.from(document.getElementById('sortableList').children);
+                const task4Order = sortableItems.map(item => item.getAttribute('data-value'));
+                const task4CorrectOrder = ['1', '2', '3', '4'];
+                const task4Correct = JSON.stringify(task4Order) === JSON.stringify(task4CorrectOrder);
+                if (task4Correct) correctCount++;
+                this.highlightTaskResult('task4', task4Correct);
+                
+                // Проверка задания 5
+                const task5A = document.querySelector('input[name="task5A"]').value.toLowerCase().trim();
+                const task5B = document.querySelector('input[name="task5B"]').value.toLowerCase().trim();
+                const task5Correct = (task5A === 'отечества' || task5A === 'отечество') && 
+                                    (task5B === 'любви' || task5B === 'любовь');
+                if (task5Correct) correctCount++;
+                this.highlightTaskResult('task5', task5Correct);
+                
+                // Проверка задания 6
+                const task6Items = document.querySelectorAll('.true-false-item');
+                const task6Correct1 = task6Items[0].querySelector('.tf-btn.selected[data-value="true"]') !== null;
+                const task6Correct2 = task6Items[1].querySelector('.tf-btn.selected[data-value="false"]') !== null;
+                const task6Correct = task6Correct1 && task6Correct2;
+                if (task6Correct) correctCount++;
+                this.highlightTaskResult('task6', task6Correct);
+                
+                // Подсчет баллов
+                const baseScore = correctCount * 10;
+                const timeBonus = Math.floor(StateManager.tasksTimeLeft / 30);
+                const totalScore = baseScore + timeBonus;
+                
+                // Обновляем статистику
+                StateManager.scores.attempts++;
+                if (totalScore > StateManager.scores.bestScore) {
+                    StateManager.scores.bestScore = totalScore;
+                }
+                StateManager.saveToStorage();
+                
+                // Показываем результаты
+                ScoringManager.showResults(correctCount, totalTasks, baseScore, timeBonus, totalScore);
+                
+                // Переходим к этапу результатов
+                NavigationManager.navigateToStep(4);
+            },
+            
+            highlightTaskResult: function(taskId, isCorrect) {
+                const taskElement = document.getElementById(taskId);
+                if (isCorrect) {
+                    taskElement.style.borderLeft = `4px solid ${getComputedStyle(document.documentElement).getPropertyValue('--success')}`;
+                } else {
+                    taskElement.style.borderLeft = `4px solid ${getComputedStyle(document.documentElement).getPropertyValue('--danger')}`;
+                }
+            }
+        };
+
+        // ScoringManager - подсчет результатов и бонусов
+        const ScoringManager = {
+            showResults: function(correctCount, totalTasks, baseScore, timeBonus, totalScore) {
+                const percentage = Math.round((correctCount / totalTasks) * 100);
+                
+                // Обновляем круговую диаграмму
+                const scoreCircle = document.getElementById('scoreCircle');
+                scoreCircle.style.setProperty('--p', `${percentage}%`);
+                document.getElementById('scoreValue').textContent = `${percentage}%`;
+                
+                // Определяем оценку и описание
+                let title, description;
+                if (percentage >= 90) {
+                    title = 'Отлично 🌟';
+                    description = 'Вы отлично усвоили материал об общевоинских уставах и патриотизме!';
+                } else if (percentage >= 70) {
+                    title = 'Хорошо 👍';
+                    description = 'Вы хорошо разбираетесь в теме, но есть что повторить.';
+                } else if (percentage >= 50) {
+                    title = 'Повтори тему 📘';
+                    description = 'Вам стоит повторить материал для лучшего усвоения.';
+                } else {
+                    title = 'Нужно повторить материал 🔁';
+                    description = 'Рекомендуется внимательно изучить тему еще раз.';
+                }
+                
+                document.getElementById('resultTitle').textContent = title;
+                document.getElementById('resultDescription').textContent = description;
+                
+                // Показываем детальные результаты
+                const detailedResults = document.getElementById('detailedResults');
+                detailedResults.innerHTML = `
+                    <div style="margin-top: 20px; text-align: left;">
+                        <h4>Детализация результатов:</h4>
+                        <p>Правильных ответов: ${correctCount} из ${totalTasks}</p>
+                        <p>Базовые баллы: ${baseScore}</p>
+                        <p>Бонус за скорость: +${timeBonus}</p>
+                        <p><strong>Итоговый балл: ${totalScore}</strong></p>
+                    </div>
+                `;
+            }
+        };
+
+        // Вспомогательные функции для заданий
+        function moveItemUp(button) {
+            const item = button.closest('.sortable-item');
+            const prevItem = item.previousElementSibling;
+            if (prevItem) {
+                item.parentNode.insertBefore(item, prevItem);
+                StateManager.saveAnswers();
+            }
+        }
+
+        function moveItemDown(button) {
+            const item = button.closest('.sortable-item');
+            const nextItem = item.nextElementSibling;
+            if (nextItem) {
+                item.parentNode.insertBefore(nextItem, item);
+                StateManager.saveAnswers();
+            }
+        }
+
+        function saveResult() {
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                StateManager.showNotification('Пожалуйста, введите ваше имя', 'warning');
+                return;
+            }
+            
+            const percentage = parseInt(document.getElementById('scoreValue').textContent);
+            StateManager.addToRating(name, percentage);
+            StateManager.showNotification('Результат сохранен в рейтинге!', 'success');
+            
+            document.getElementById('nameInputSection').style.display = 'none';
+        }
+
+        function resetProgress() {
+            if (confirm('Вы уверены, что хотите начать урок заново? Весь прогресс будет сброшен.')) {
+                localStorage.removeItem('militaryStatutesLesson');
+                StateManager.currentStep = 1;
+                StateManager.tasksTimeLeft = 480;
+                StateManager.taskAnswers = {};
+                
+                // Сбрасываем формы
+                document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                document.querySelectorAll('.matching-select').forEach(select => select.value = '');
+                document.querySelectorAll('.blank-input').forEach(input => input.value = '');
+                document.querySelectorAll('.tf-btn').forEach(btn => btn.classList.remove('selected'));
+                
+                // Восстанавливаем исходный порядок для задания 4
+                const sortableList = document.getElementById('sortableList');
+                const items = Array.from(sortableList.children);
+                items.sort((a, b) => parseInt(a.getAttribute('data-value')) - parseInt(b.getAttribute('data-value')));
+                sortableList.innerHTML = '';
+                items.forEach(item => sortableList.appendChild(item));
+                
+                // Сбрасываем стили результатов
+                document.querySelectorAll('.task').forEach(task => {
+                    task.style.borderLeft = '';
+                });
+                
+                // Показываем поле для ввода имени
+                document.getElementById('nameInputSection').style.display = 'block';
+                
+                StateManager.saveToStorage();
+                NavigationManager.navigateToStep(1);
+                StateManager.showNotification('Прогресс сброшен. Удачи!', 'info');
+            }
+        }
+
+        // Глобальные функции для вызова из HTML
+        function navigateToStep(step) {
+            NavigationManager.navigateToStep(step);
+        }
+
+        function checkAnswers() {
+            TaskManager.checkAnswers();
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            StateManager.init();
+            TaskManager.init();
+        });
+    </script>
+</body>
+</html>
